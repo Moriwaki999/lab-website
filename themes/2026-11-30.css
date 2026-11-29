@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Hina+Mincho&family=Sawarabi+Gothic&family=Playfair+Display:ital,wght@1,500;1,600&display=swap');
+
+/* 2026-11-30 洋風：英国のティーガーデン
+   ハンターグリーンの格子垣（トレリス）、アーチ窓のヒーロー、ダスティローズの差し色、
+   セージ色の地、❦の飾り罫、額縁のような二重枠のカード */
+:root {
+  --green: #24503f;       /* ハンターグリーン */
+  --green-dk: #183a2d;
+  --rose: #a84c60;        /* ダスティローズ（文字用） */
+  --rose-lt: #f1dde1;
+  --sage: #f2f5ee;
+  --sage-2: #e6ece0;
+  --linen: #fcfbf7;
+  --text: #2c2f2a;
+  --text-sub: #575c53;
+  --frame: #c9d3bf;
+}
+
+body {
+  font-family: 'Sawarabi Gothic', 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  background: var(--linen);
+}
+.section-title, .hero-title, .faculty-info h3, .student-card h4, .area-card h3, .cta-block h3, .stat-num {
+  font-family: 'Hina Mincho', 'Noto Serif JP', serif;
+  font-weight: 400;
+}
+.section-label, .subsection-label, .badge, .hero-subtitle, .nav-logo, .grade-label {
+  font-family: 'Playfair Display', 'Hina Mincho', serif;
+  font-style: italic;
+  font-weight: 600;
+  text-transform: none;
+}
+
+/* Nav */
+nav {
+  background: rgba(252,251,247,0.96);
+  border-bottom: 1px solid var(--frame);
+  box-shadow: 0 3px 0 -1px var(--linen), 0 4px 0 -1px var(--frame);
+}
+.nav-logo { color: var(--green); font-size: 1.05rem; letter-spacing: 0.02em; }
+.nav-links a { color: var(--text-sub); letter-spacing: 0.08em; }
+.nav-links a::after { background: var(--rose); height: 1px; bottom: -4px; }
+.nav-links a:hover, .nav-links a.active { color: var(--green); }
+
+/* セクション */
+#news, #members, #contact { background: var(--linen); }
+#about, #research { background: var(--sage); }
+
+.section-label { color: var(--rose); font-size: 1.05rem; letter-spacing: 0.04em; text-align: center; }
+.section-title { color: var(--green); text-align: center; letter-spacing: 0.06em; }
+.section-title::after {
+  content: '— ❦ —';
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  color: var(--rose);
+  letter-spacing: 0.3em;
+}
+.section-desc { margin-left: auto; margin-right: auto; text-align: center; }
+.section-desc, .mission-text p, .faculty-info p, .area-card p, .news-body,
+.info-card p, .access-list .val, .cta-block p, .stat-label { color: var(--text-sub); }
+.subsection-label { color: var(--green); font-size: 1.05rem; letter-spacing: 0.04em; }
+.subsection-label::after, .access-block h3::after { height: 0; border-top: 1px solid var(--frame); background: none; }
+.info-card h4, .access-block h3, .access-list .label { color: var(--rose); }
+.grade-label { color: var(--rose); font-size: 1rem; letter-spacing: 0.04em; }
+.grade-label::before { content: '❧ '; color: var(--green); font-style: normal; }
+
+/* Hero：トレリス（格子垣）＋アーチ窓 */
+#home {
+  background-color: var(--green);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.07) 0 1.5px, transparent 1.5px 36px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.07) 0 1.5px, transparent 1.5px 36px);
+}
+#home::before {
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, rgba(241,221,225,0.18) 0%, transparent 65%);
+  top: -120px; right: -120px;
+  animation: none;
+}
+#home::after {
+  width: 460px; height: 460px;
+  background: radial-gradient(circle, rgba(201,211,191,0.18) 0%, transparent 65%);
+  animation: none;
+}
+.grid-bg { display: none; }
+.hero-content {
+  background: var(--linen);
+  max-width: 760px;
+  padding: 5.5rem 3rem 3rem;
+  border-radius: 380px 380px 6px 6px / 260px 260px 6px 6px;
+  box-shadow: 0 0 0 8px var(--green), 0 0 0 9px rgba(255,255,255,0.45), 0 20px 50px rgba(0,0,0,0.25);
+}
+.badge {
+  background: transparent;
+  border: none;
+  color: var(--rose);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+.hero-title {
+  background: none;
+  -webkit-text-fill-color: var(--green);
+  color: var(--green);
+  letter-spacing: 0.06em;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+}
+.hero-subtitle { color: var(--rose); font-size: 1.2rem; }
+.hero-subtitle::after { content: '❦'; display: block; font-style: normal; color: var(--green); margin-top: 0.6rem; }
+.hero-desc { color: var(--text-sub); }
+.btn-jump {
+  background: transparent;
+  border: 1px solid var(--green);
+  color: var(--green);
+  border-radius: 2rem;
+  letter-spacing: 0.08em;
+}
+.btn-jump:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+  transform: none;
+}
+
+/* Stats */
+.stats-strip { background: var(--green-dk); border: none; }
+.stat-item { border-right: 1px solid rgba(255,255,255,0.15); }
+.stat-item:hover { background: var(--green); }
+.stat-num { color: #ffffff; }
+.stat-label { color: #d7e2d1; }
+
+/* カード：額縁風の二重枠 */
+.faculty-card, .student-card, .area-card, .pub-item, .misc-item,
+.info-card, .access-block, .cta-block {
+  background: #ffffff;
+  border: 1px solid var(--frame);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 5px #ffffff, inset 0 0 0 6px var(--sage-2);
+}
+.faculty-card:hover, .student-card:hover, .area-card:hover, .pub-item:hover,
+.misc-item:hover, .info-card:hover {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 5px #ffffff, inset 0 0 0 6px var(--rose-lt), 0 8px 20px rgba(36,80,63,0.1);
+  transform: none;
+}
+.faculty-card::before { display: none; }
+.avatar {
+  border-radius: 48px 48px 6px 6px;
+  background: linear-gradient(180deg, var(--sage-2), #ffffff);
+  border: 1px solid var(--green);
+  box-shadow: 0 0 0 4px #ffffff, 0 0 0 5px var(--frame);
+}
+.student-avatar {
+  border-radius: 25px 25px 4px 4px;
+  background: linear-gradient(180deg, var(--rose-lt), #ffffff);
+  border: 1px solid var(--frame);
+}
+.student-card:nth-child(even) .student-avatar { background: linear-gradient(180deg, var(--sage-2), #ffffff); }
+.faculty-info h3, .student-card h4, .area-card h3, .pub-content h4, .cta-block h3 { color: var(--green); }
+.faculty-info .role, .student-card .grade { color: var(--rose); letter-spacing: 0.08em; }
+.student-card .theme { color: var(--text-sub); }
+.area-card { text-align: center; }
+.area-card::after { height: 2px; background: var(--rose); }
+
+/* タグ・バッジ・ボタン */
+.tag, .pub-year, .misc-year, .grant-badge {
+  background: var(--sage);
+  border: 1px solid var(--frame);
+  color: var(--green);
+  border-radius: 2rem;
+}
+.pub-link {
+  background: #ffffff;
+  border: 1px solid var(--rose);
+  color: var(--rose);
+  border-radius: 2rem;
+}
+.pub-link:hover { background: var(--rose); color: #ffffff; border-color: var(--rose); }
+.profile-link {
+  background: #ffffff;
+  border: 1px solid var(--green);
+  color: var(--green);
+  border-radius: 2rem;
+}
+.profile-link:hover { background: var(--green); color: #ffffff; border-color: var(--green); }
+.btn-outline, .news-more-toggle {
+  background: var(--green);
+  border: 1px solid var(--green);
+  color: #ffffff;
+  border-radius: 2rem;
+}
+.btn-outline:hover, .news-more-toggle:hover { background: var(--rose); border-color: var(--rose); color: #ffffff; transform: none; }
+.year-tab { background: #ffffff; border: 1px solid var(--frame); color: var(--text-sub); }
+.year-tab:hover { border-color: var(--green); color: var(--green); background: var(--sage); }
+.year-tab.active { background: var(--green); border-color: var(--green); color: #ffffff; }
+
+/* リスト */
+.feature-list li, .grant-item {
+  background: #ffffff;
+  border: 1px solid var(--frame);
+  border-left: 1px solid var(--frame);
+  border-radius: 6px;
+  color: var(--text);
+}
+.feature-list li::before { content: '❦'; color: var(--rose); }
+.feature-list li .kw { border-bottom: 1px dotted var(--rose); }
+.tooltip-text { background: var(--green-dk); color: #f3f6ef; border-radius: 6px; }
+.tooltip-text::after { border-top-color: var(--green-dk); }
+
+/* ニュース */
+.news-list {
+  background: #ffffff;
+  border: 1px solid var(--frame);
+  border-radius: 6px;
+  padding: 0.6rem 1.8rem;
+  box-shadow: inset 0 0 0 5px #ffffff, inset 0 0 0 6px var(--sage-2);
+}
+.news-item { border-bottom: 1px solid var(--sage-2); }
+.news-date { color: var(--green); font-family: 'Hina Mincho', serif; }
+.news-body a { color: var(--rose); text-decoration: underline; text-underline-offset: 3px; }
+.news-cat { border-radius: 2rem; }
+.news-cat.cat-paper   { background: var(--rose-lt); color: #8a3a4c; border: 1px solid #e0bcc4; }
+.news-cat.cat-lecture { background: var(--sage-2); color: var(--green-dk); border: 1px solid var(--frame); }
+.news-cat.cat-conf    { background: #f6ecd9; color: #7a5520; border: 1px solid #e3cfa6; }
+.news-cat.cat-member  { background: #ebe7f3; color: #574a7a; border: 1px solid #d3cbe5; }
+
+/* 連絡先・フッター */
+.info-card a { color: var(--rose); }
+.cta-block { background: var(--sage); }
+footer {
+  background-color: var(--green-dk);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 24px);
+  border-top: none;
+  color: #d7e2d1;
+}
+footer::before { content: '❦'; display: block; color: var(--rose-lt); margin-bottom: 0.3rem; }
+#totop { background: var(--green); box-shadow: 0 0 0 3px var(--linen), 0 0 0 4px var(--green); }
+#totop:hover { background: var(--rose); }
+
+@media (max-width: 600px) {
+  #home { padding: 96px 1rem 56px; }
+  .hero-content {
+    padding: 3.6rem 1.2rem 2rem;
+    border-radius: 200px 200px 6px 6px / 120px 120px 6px 6px;
+    box-shadow: 0 0 0 5px var(--green), 0 0 0 6px rgba(255,255,255,0.45);
+  }
+  .hero-title { font-size: 1.6rem; letter-spacing: 0.02em; white-space: nowrap; }
+  .news-list { padding: 0.3rem 1rem; }
+}
