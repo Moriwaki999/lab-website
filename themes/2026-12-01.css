@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Zen+Antique&family=M+PLUS+2:wght@400;500;700&family=Cinzel:wght@500;600&display=swap');
+
+/* 2026-12-01 中華風：翡翠と黒漆の雷紋
+   翡翠色を主役に、黒漆と皇帝の黄色を少し。雷紋（らいもん）の帯、
+   月洞門（丸い門）の輪（パソコン幅のみ）、花窓の格子、宣紙のような淡い地 */
+:root {
+  --jade: #0f6b5c;        /* 翡翠 */
+  --jade-dk: #0a4a40;
+  --jade-lt: #d8ede7;
+  --lacquer: #1c1a18;     /* 黒漆 */
+  --imperial: #e2b43c;    /* 皇帝の黄色（飾り用） */
+  --imperial-dk: #8a6510; /* 文字用の黄土 */
+  --paper: #f8f5ec;       /* 宣紙 */
+  --paper-2: #efeadb;
+  --text: #24221e;
+  --text-sub: #57524a;
+  --fret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M1 19V1h18v14H5V5h10v6H9' fill='none' stroke='%230f6b5c' stroke-width='2'/%3E%3C/svg%3E");
+  --fret-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M1 19V1h18v14H5V5h10v6H9' fill='none' stroke='%23e2b43c' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+body {
+  font-family: 'M PLUS 2', 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  background: var(--paper);
+}
+.section-title, .hero-title, .faculty-info h3, .student-card h4, .area-card h3, .cta-block h3, .stat-num {
+  font-family: 'Zen Antique', 'Noto Serif JP', serif;
+  font-weight: 400;
+}
+.section-label, .badge, .hero-subtitle, .nav-logo, .subsection-label {
+  font-family: 'Cinzel', 'Zen Antique', serif;
+  font-weight: 600;
+}
+
+/* Nav：黒漆に雷紋の帯 */
+nav {
+  background: var(--lacquer);
+  border-bottom: none;
+  box-shadow: none;
+}
+nav::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -10px;
+  height: 10px;
+  background: var(--fret-gold) 0 0 / 10px 10px repeat-x, var(--lacquer);
+}
+.nav-logo { color: var(--imperial); letter-spacing: 0.08em; }
+.nav-links a { color: #e9e3d2; letter-spacing: 0.1em; }
+.nav-links a::after { background: var(--imperial); height: 2px; }
+.nav-links a:hover, .nav-links a.active { color: var(--imperial); }
+
+/* セクション：花窓の格子 */
+#news, #members, #contact { background: var(--paper); }
+#about, #research {
+  background-color: var(--paper-2);
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 15px, rgba(15,107,92,0.07) 15.5px 16.5px, transparent 17px),
+    linear-gradient(rgba(15,107,92,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,107,92,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.section-label {
+  color: var(--jade);
+  letter-spacing: 0.24em;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-left: 5px;
+}
+.section-label::before {
+  content: '';
+  width: 14px; height: 14px;
+  background: var(--jade);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--jade);
+}
+.section-title { color: var(--jade-dk); letter-spacing: 0.1em; }
+.section-title::after {
+  content: '';
+  display: block;
+  width: 160px; height: 10px;
+  margin-top: 0.7rem;
+  background: var(--fret) 0 0 / 10px 10px repeat-x;
+}
+.section-desc, .mission-text p, .faculty-info p, .area-card p, .news-body,
+.info-card p, .access-list .val, .cta-block p, .stat-label { color: var(--text-sub); }
+.subsection-label, .info-card h4, .access-block h3, .access-list .label { color: var(--jade); letter-spacing: 0.14em; }
+.subsection-label::after, .access-block h3::after { height: 10px; background: var(--fret) 0 0 / 10px 10px repeat-x; opacity: 0.45; }
+.grade-label {
+  display: inline-block;
+  color: var(--paper);
+  background: var(--jade);
+  padding: 0.3rem 1.2rem;
+  letter-spacing: 0.12em;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+}
+
+/* Hero：翡翠の地に月洞門の輪 */
+#home {
+  background-color: var(--jade-dk);
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0 300px, rgba(226,180,60,0.55) 301px 304px, transparent 305px 318px, rgba(226,180,60,0.28) 319px 320px, transparent 321px),
+    linear-gradient(160deg, #0f6b5c 0%, #0a4a40 70%);
+}
+#home::before { display: none; }
+#home::after {
+  width: auto; height: 20px;
+  top: auto; bottom: 14px; left: 0; right: 0;
+  border-radius: 0;
+  background: var(--fret-gold) 0 0 / 20px 20px repeat-x;
+  opacity: 0.55;
+  animation: none;
+}
+.grid-bg { display: none; }
+.badge {
+  background: transparent;
+  border: 1px solid var(--imperial);
+  border-radius: 0;
+  color: var(--imperial);
+  letter-spacing: 0.28em;
+}
+.hero-title {
+  background: none;
+  -webkit-text-fill-color: #fbf7ea;
+  color: #fbf7ea;
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 0 var(--lacquer);
+}
+.hero-subtitle { color: var(--imperial); letter-spacing: 0.12em; font-size: 1rem; }
+.hero-desc { color: #dfe9e4; }
+.btn-jump {
+  background: var(--lacquer);
+  border: 1px solid var(--imperial);
+  color: #f3e7c2;
+  border-radius: 0;
+  letter-spacing: 0.12em;
+}
+.btn-jump:hover {
+  background: var(--imperial);
+  border-color: var(--imperial);
+  color: var(--lacquer);
+  transform: none;
+}
+
+/* Stats */
+.stats-strip { background: var(--lacquer); border: none; margin-top: 10px; }
+.stat-item { border-right: 1px solid rgba(226,180,60,0.3); }
+.stat-item:hover { background: #2a2622; }
+.stat-num { color: var(--imperial); }
+.stat-label { color: #d9d2c0; }
+
+/* カード：宣紙に翡翠の枠、四隅に飾り */
+.faculty-card, .student-card, .area-card, .pub-item, .misc-item,
+.info-card, .access-block, .cta-block {
+  background: #fffdf7;
+  border: 1px solid var(--jade);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--jade-lt);
+}
+.faculty-card:hover, .student-card:hover, .area-card:hover, .pub-item:hover,
+.misc-item:hover, .info-card:hover {
+  border-color: var(--jade-dk);
+  box-shadow: 4px 4px 0 var(--imperial);
+  transform: none;
+}
+.faculty-card::before {
+  width: auto; height: 10px;
+  left: 0; right: 0; top: 0;
+  background: var(--fret) 0 0 / 10px 10px repeat-x, var(--jade-lt);
+}
+.avatar {
+  background: radial-gradient(circle, var(--jade-lt) 0 58%, var(--jade) 59% 62%, var(--jade-lt) 63%);
+  border: 2px solid var(--jade);
+}
+.student-avatar { background: var(--jade-lt); border: 1.5px solid var(--jade); }
+.student-card:nth-child(3n+2) .student-avatar { background: #f6ebc8; border-color: var(--imperial-dk); }
+.faculty-info h3, .student-card h4, .area-card h3, .pub-content h4, .cta-block h3 { color: var(--jade-dk); }
+.faculty-info .role, .student-card .grade { color: var(--imperial-dk); letter-spacing: 0.08em; }
+.student-card .theme { color: var(--text-sub); }
+.area-card::after { height: 4px; background: var(--imperial); }
+
+/* タグ・バッジ・ボタン */
+.tag, .pub-year, .misc-year, .grant-badge {
+  background: var(--jade-lt);
+  border: 1px solid var(--jade);
+  color: var(--jade-dk);
+  border-radius: 0;
+}
+.pub-link {
+  background: var(--lacquer);
+  border: 1px solid var(--lacquer);
+  color: #f3e7c2;
+  border-radius: 0;
+}
+.pub-link:hover { background: var(--jade); border-color: var(--jade); color: #ffffff; }
+.profile-link {
+  background: var(--jade);
+  border: 1px solid var(--jade);
+  color: #ffffff;
+  border-radius: 0;
+}
+.profile-link:hover { background: var(--lacquer); border-color: var(--lacquer); color: var(--imperial); }
+.btn-outline, .news-more-toggle {
+  background: var(--lacquer);
+  border: 1px solid var(--imperial);
+  color: #f3e7c2;
+  border-radius: 0;
+  letter-spacing: 0.1em;
+}
+.btn-outline:hover, .news-more-toggle:hover { background: var(--jade); border-color: var(--jade); color: #ffffff; transform: none; }
+.year-tab { background: #fffdf7; border: 1px solid var(--jade); color: var(--jade-dk); border-radius: 0; }
+.year-tab:hover { background: var(--jade-lt); border-color: var(--jade); color: var(--jade-dk); }
+.year-tab.active { background: var(--jade); border-color: var(--jade); color: #ffffff; }
+
+/* リスト */
+.feature-list li, .grant-item {
+  background: #fffdf7;
+  border: 1px solid var(--jade-lt);
+  border-left: 4px solid var(--jade);
+  border-radius: 0;
+  color: var(--text);
+}
+.feature-list li::before { content: '◈'; color: var(--jade); }
+.feature-list li .kw { border-bottom: 1px dotted var(--jade); }
+.tooltip-text { background: var(--lacquer); color: #f3e7c2; border-radius: 0; border: 1px solid var(--imperial); }
+.tooltip-text::after { border-top-color: var(--imperial); }
+
+/* ニュース */
+.news-list {
+  background: #fffdf7;
+  border: 1px solid var(--jade);
+  padding: 0.4rem 1.6rem;
+  box-shadow: inset 0 10px 0 var(--jade-lt);
+}
+.news-item { border-bottom: 1px dashed rgba(15,107,92,0.3); }
+.news-date { color: var(--jade-dk); }
+.news-body a { color: var(--jade); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.news-cat { border-radius: 0; }
+.news-cat.cat-paper   { background: var(--jade); color: #ffffff; border: 1px solid var(--jade); }
+.news-cat.cat-lecture { background: var(--lacquer); color: #f3e7c2; border: 1px solid var(--lacquer); }
+.news-cat.cat-conf    { background: #f6ebc8; color: var(--imperial-dk); border: 1px solid var(--imperial); }
+.news-cat.cat-member  { background: #fffdf7; color: var(--jade-dk); border: 1px solid var(--jade); }
+
+/* 連絡先・フッター */
+.info-card a { color: var(--jade); }
+.cta-block { background: var(--jade-lt); }
+footer {
+  background: var(--lacquer);
+  border-top: none;
+  color: #d9d2c0;
+  letter-spacing: 0.1em;
+  position: relative;
+}
+footer::before {
+  content: '';
+  display: block;
+  height: 10px;
+  margin: -2rem -2rem 1.6rem;
+  background: var(--fret-gold) 0 0 / 10px 10px repeat-x;
+}
+#totop { background: var(--jade); border-radius: 0; box-shadow: 3px 3px 0 var(--imperial); }
+#totop:hover { background: var(--lacquer); }
+
+@media (max-width: 600px) {
+  #home {
+    padding: 100px 1rem 60px;
+    background-image: linear-gradient(160deg, #0f6b5c 0%, #0a4a40 70%);
+  }
+  .hero-title { font-size: 1.65rem; letter-spacing: 0.02em; white-space: nowrap; }
+  .news-list { padding: 0.3rem 1rem; }
+}
